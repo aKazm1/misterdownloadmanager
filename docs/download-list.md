@@ -220,6 +220,8 @@ Select one or more downloads and press **Delete**, click **Delete** on the toolb
 
 Click **Yes** to delete, or **No** to keep everything.
 
+A finished file deleted this way goes to the **Recycle Bin** on Windows (the **Trash** on macOS and Linux), so you can restore it from there. A drive with no bin (a network share, a USB stick on Windows, a Linux drive other than your home folder's, a network volume on macOS) deletes it for good, and so does a Recycle Bin turned off for that drive or too small for the file (its **Properties** on Windows; a file near the bin's size counts as too big, to be safe); the question says so: it counts the files that go to the bin and the ones deleted for good. What the question says is what happens: a file it said goes to the bin that the bin turns down after all stays where it is and MDM tells you, so nothing promised to the bin is ever deleted for good by MDM; if Windows does, MDM says so. What an unfinished download had downloaded so far is always deleted for good, and a torrent's files are deleted by the torrent itself, as before.
+
 **Shift+Delete** (or **Remove with files**) opens the same question with **Also delete the file from disk** already ticked, for that time only. It always asks, even after **Don't show this dialog again**: MDM never deletes a file from the disk without asking. The shortcut leaves the ordinary **Delete** preference for unfinished downloads alone.
 
 After deleting, the next download in the list is selected, so you can press **Delete** again.
@@ -245,6 +247,28 @@ menu. It always asks first, saying how many entries will be removed; **No** is t
 pressing Enter keeps everything. On **Yes**, MDM looks at the files once more and removes only
 the entries whose file is still gone. Only the list entries go: Delete Missing never deletes a
 file.
+
+## Statistics
+
+**Downloads → Statistics...** (also in the **Help** menu) shows what MDM has downloaded for you:
+how much, how fast, from where and how reliably. Choose a period at the top: **Today**, **Last 7
+days**, **Last 30 days**, **This year** or **All time**.
+
+- **Summary**: the data downloaded, the files finished, the time spent downloading (only while
+  data came in: paused, queued or waiting doesn't count) and the average speed, with a chart of
+  the data per day (per month for a year or all time). Point at a bar for its day and size.
+- **Where from**: data and files by category and by kind of download (files, videos, torrents,
+  FTP, galleries), and the five sites you downloaded the most from, with their average speed.
+- **Reliability**: how many downloads finished, failed or were removed before finishing, the most
+  common reasons downloads failed, and the records: the largest file, the fastest download and
+  the busiest day.
+
+MDM keeps its own record for this, one line for each download that finishes, fails or is removed
+before finishing, in `statistics.jsonl` in its data folder. Removing downloads from the list
+doesn't remove them from the statistics. The record keeps only a download's site name (never
+its address), and none for a torrent or a download from a private browser window. It stays on
+your computer: MDM never sends it anywhere. Downloads that ended before this version aren't in
+it.
 
 ## Next steps
 
